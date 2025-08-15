@@ -1,0 +1,30 @@
+﻿@page "{id:int}"
+@model CadastroFilmes.Pages.Filmes.ExcluirModel
+@{
+    ViewData["Title"] = "Excluir Filme";
+}
+<h1>Excluir Filme</h1>
+
+@if (Model.filme is not null)
+{
+    <p>Tem certeza que deseja excluir?</p>
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.filme.Id</dd>
+        <dt class="col-sm-2">Título</dt>
+        <dd class="col-sm-10">@Model.filme.Titulo</dd>
+        <dt class="col-sm-2">Ano</dt>
+        <dd class="col-sm-10">@Model.filme.Ano</dd>
+    </dl>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+else
+{
+    <div class="alert alert-warning">Filme não encontrado.</div>
+    <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+}
